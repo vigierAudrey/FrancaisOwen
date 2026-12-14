@@ -22,6 +22,7 @@ import adventure from './screens/adventure.js';
 import { questBanner } from './core/adventure.js';
 import rewards from './screens/rewards.js';
 import parent from './screens/parent.js';
+import { setupUpdates } from './core/update.js';
 
 initStore(units);
 
@@ -58,6 +59,4 @@ register('parent', parent);
 
 loadRecordings().finally(start);
 
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-}
+setupUpdates();
