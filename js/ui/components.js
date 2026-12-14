@@ -9,6 +9,7 @@ import { SOUNDS, soundLine } from '../data/sounds.js';
 import { speak } from './speech.js';
 import { sound } from './sound.js';
 import { playRecording } from './recordings.js';
+import { linked, parentLogin } from '../core/sync.js';
 
 /** Fait entendre un son : l'enregistrement du parent s'il existe, sinon la voix de synthèse. */
 export function playSound(id) {
@@ -85,6 +86,8 @@ export function levelBadge() {
 
 /** Petite question pour que seuls les adultes entrent dans l'espace parents. */
 export function parentGate(onSuccess) {
+  // Appareil relié au serveur : le parent se connecte avec son compte (core/sync.js).
+  if (linked()) return parentLogin(onSuccess);
   const a = randInt(12, 19);
   const b = randInt(3, 9);
   const input = h('input', { type: 'number', inputmode: 'numeric', class: 'gate-input', 'aria-label': 'Réponse' });

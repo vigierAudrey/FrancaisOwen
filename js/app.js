@@ -1,7 +1,8 @@
 // Point d'entrée : initialise les données, déclare les écrans, démarre.
 
 import { units } from './units/index.js';
-import { initStore } from './core/store.js';
+import { initStore, getState, replaceState, onStoreEvent } from './core/store.js';
+import { startSync, withParentInfo, withHomeLink } from './core/sync.js';
 import { loadRecordings } from './ui/recordings.js';
 import { register, start } from './core/router.js';
 import home from './screens/home.js';
@@ -25,6 +26,7 @@ import parent from './screens/parent.js';
 import { setupUpdates } from './core/update.js';
 
 initStore(units);
+startSync({ app: 'francais', getState, replaceState, onStoreEvent });
 
 /** Jeu lancé depuis la carte de l'aventure : on affiche l'étape et son objectif sous l'en-tête. */
 const withQuest = (fn) => (params) => {
@@ -39,7 +41,7 @@ const withQuest = (fn) => (params) => {
   return r;
 };
 
-register('home', home);
+register('home', withHomeLink(home));
 register('unit', unitMenu);
 register('session', withQuest(sessionScreen));
 register('results', results);
@@ -55,7 +57,7 @@ register('rain', withQuest(rain));
 register('bingo', withQuest(bingo));
 register('adventure', adventure);
 register('rewards', rewards);
-register('parent', parent);
+register('parent', withParentInfo(parent));
 
 loadRecordings().finally(start);
 
